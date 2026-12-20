@@ -1,0 +1,36 @@
+@model ToDoPrj.WebMvc.Models.UpdateViewModel
+
+@{
+	ViewData["Title"] = "Güncelle";
+}
+
+<h2>Güncelle</h2>
+<form asp-action="Update" method="post" class="mt-4">
+	<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+	<input type="hidden" asp-for="Id" />
+
+	<div class="form-group mb-2">
+		<label asp-for="Title" class="form-label">Başlık</label>
+		<input asp-for="Title" class="form-control" />
+		<span asp-validation-for="Title" class="text-danger"></span>
+	</div>
+	<div class="form-group mb-2">
+		<label asp-for="Description" class="form-label">Açıklama</label>
+		<textarea asp-for="Description" class="form-control"></textarea>
+		<span asp-validation-for="Description" class="text-danger"></span>
+	</div>
+	<div class="form-group mb-3">
+		<label asp-for="Deadline" class="form-label">Bitiş Tarihi</label>
+		<input asp-for="Deadline" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" type="datetime-local" />
+		<span asp-validation-for="Deadline" class="text-danger"></span>
+	</div>
+	<div class="form-check mb-3">
+		<input asp-for="IsCompleted" class="form-check-input" type="checkbox" />
+		<label asp-for="IsCompleted" class="form-check-label">Tamamlandı</label>
+	</div>
+	<button type="submit" class="btn btn-primary">Güncelle</button>
+	<a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+</form>
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

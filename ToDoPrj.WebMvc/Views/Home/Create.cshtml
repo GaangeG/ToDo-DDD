@@ -1,0 +1,35 @@
+﻿@model ToDoPrj.WebMvc.Models.CreateViewModel
+
+<h2>Görev Ekle</h2>
+<form asp-action="Create" method="post" class="mt-4">
+
+	<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+	<div class="form-group mb-2">
+		<label asp-for="Title" class="form-label">Başlık</label>
+		<input asp-for="Title" class="form-control" />
+		<span asp-validation-for="Title" class="text-danger"></span>
+	</div>
+
+
+	<div class="form-group mb-2">
+		<label asp-for="Description" class="form-label">Açıklama</label>
+		<textarea asp-for="Description" class="form-control"></textarea>
+		<span asp-validation-for="Description" class="text-danger"></span>
+	</div>
+
+
+	<div class="form-group mb-3">
+		<label asp-for="Deadline" class="form-label">Bitiş Tarihi</label>
+		<input asp-for="Deadline" class="form-control" type="datetime-local" />
+		<span asp-validation-for="Deadline" class="text-danger"></span>
+	</div>
+
+	<button type="submit" class="btn btn-primary">Ekle</button>
+	<a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+
+	</form>
+
+	@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+	}

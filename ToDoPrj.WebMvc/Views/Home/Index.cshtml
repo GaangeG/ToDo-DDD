@@ -1,0 +1,78 @@
+@model List<ToDoPrj.Application.DTOs.ToDoDto>
+
+@{
+	ViewData["Title"] = "Görevler";
+}
+
+@if (TempData["Error"] != null)
+{
+	<div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<a asp-action="Create" class="btn btn-primary mb-3">Yeni Görev Ekle</a>
+
+<div class="mb-3">
+	<a asp-action="Index" class="btn btn-secondary">Tüm Görevler</a>
+	<a asp-action="Completed" class="btn btn-outline-success">Tamamlananlar</a>
+	<a asp-action="NotCompleted" class="btn btn-outline-warning">Bekleyenler</a>
+	<button class="btn btn-outline-secondary dropdown-toggle" type="button" id="sortDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+		<i class="bi bi-arrow-down-up"></i> Sırala
+	</button>
+	<ul class="dropdown-menu" aria-labelledby="sortDropdown">
+		<li><a class="dropdown-item" href="@Url.Action("Index", new { sortBy = "Title", descending = false })">İsme göre A → Z</a></li>
+		<li><a class="dropdown-item" href="@Url.Action("Index", new { sortBy = "Title", descending = true })">İsme göre Z → A</a></li>
+		<li><a class="dropdown-item" href="@Url.Action("Index", new { sortBy = "Deadline", descending = false })">Bitiş Tarihi (Yakından uzağa)</a></li>
+		<li><a class="dropdown-item" href="@Url.Action("Index", new { sortBy = "Deadline", descending = true })">Bitiş Tarihi (Uzaktan yakına)</a></li>
+		<li><a class="dropdown-item" href="@Url.Action("Index", new { sortBy = "Created", descending = false })">Oluşturma Tarihi (Eskiden yeniye)</a></li>
+		<li><a class="dropdown-item" href="@Url.Action("Index", new { sortBy = "Created", descending = true })">Oluşturma Tarihi (Yeniden eskiye)</a></li>
+	</ul>
+</div>
+<h2>Görevler</h2>
+<table class="table">
+	<thead>
+		<tr>
+			<th>Başlık</th>
+			<th>Açıklama</th>
+			<th>Oluşturulma Tarihi</th>
+			<th>Bitiş Tarihi</th>
+			<th>İşlemler</th>
+			<th>Durum</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var todo in Model)
+		{
+			<tr>
+				<td>@todo.Title</td>
+				<td>@todo.Description</td>
+				<td>@todo.CreatedAt.ToLocalTime().ToString("g")</td>
+				<td>@todo.Deadline.ToString("g")</td>
+				<td>
+					<a asp-action="Update" asp-route-id="@todo.Id" class="btn btn-primary btn-sm">Güncelle</a>
+					<form asp-action="Delete" asp-route-id="@todo.Id" method="post" style="display:inline-block;">
+						<button type="submit" class="btn btn-danger btn-sm">Sil</button>
+					</form>
+
+					<form asp-action="Complete" method="post" style="display:inline">
+						<input type="hidden" name="id" value="@todo.Id" />
+						<button type="submit" class="btn btn-success btn-sm">Tamamlandı</button>
+					</form>
+					<form asp-action="NotComplete" method="post" style="display:inline">
+						<input type="hidden" name="id" value="@todo.Id" />
+						<button type="submit" class="btn btn-warning btn-sm">Beklemede</button>
+					</form>
+				</td>
+				<td>
+					@if (todo.IsCompleted)
+					{
+						<span class="badge bg-success">Tamamlandı</span>
+					}
+					else
+					{
+						<span class="badge bg-warning text-dark">Beklemede</span>
+					}
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>
